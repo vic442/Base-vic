@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import "@openzeppelin/contracts/token/ERC20/extensions/ERC20Burnable.sol";
+import "@openzeppelin/contracts/access/Ownable.sol";
+
+/**
+ * @title VicOnBase
+ * @dev ERC20 token implementation for Vic on the Base Network.
+ */
+contract VicToken is ERC20, ERC20Burnable, Ownable {
+
+    // Total Supply: 210,000,000 VIC
+    constructor(address initialOwner) 
+        ERC20("Vic", "VIC") 
+        Ownable(initialOwner) 
+    {
+        _mint(initialOwner, 210000000 * 10**decimals());
+    }
+
+    /**
+     * @dev Allows the owner to mint more tokens if needed for ecosystem growth.
+     * Remove this function to ensure a hard-capped supply.
+     */
+    function mint(address to, uint256 amount) public onlyOwner {
+        _mint(to, amount);
+    }
+}
